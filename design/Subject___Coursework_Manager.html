@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary": "#ffffff", "primary-fixed-dim": "#b4c5ff", "secondary-container": "#6063ee", "surface-container-lowest": "#ffffff", "outline": "#737686", "tertiary": "#632ecd", "surface-container-high": "#e2e7ff", "secondary-fixed-dim": "#c0c1ff", "surface": "#faf8ff", "error": "#ba1a1a", "surface-bright": "#faf8ff", "on-tertiary-container": "#f6edff", "primary-container": "#2563eb", "on-tertiary-fixed": "#23005c", "surface-container-highest": "#dae2fd", "on-secondary-fixed-variant": "#2f2ebe", "surface-tint": "#0053db", "tertiary-fixed-dim": "#d0bcff", "outline-variant": "#c3c6d7", "surface-container-low": "#f2f3ff", "on-error": "#ffffff", "surface-container": "#eaedff", "surface-dim": "#d2d9f4", "primary-fixed": "#dbe1ff", "on-secondary-container": "#fffbff", "tertiary-container": "#7d4ce7", "on-surface-variant": "#434655", "primary": "#004ac6", "on-primary-fixed": "#00174b", "background": "#faf8ff", "error-container": "#ffdad6", "inverse-primary": "#b4c5ff", "on-secondary": "#ffffff", "secondary": "#4648d4", "on-primary-fixed-variant": "#003ea8", "surface-variant": "#dae2fd", "on-tertiary-fixed-variant": "#5516be", "inverse-on-surface": "#eef0ff", "on-error-container": "#93000a", "on-surface": "#131b2e", "inverse-surface": "#283044", "on-background": "#131b2e", "on-primary-container": "#eeefff", "on-tertiary": "#ffffff", "on-secondary-fixed": "#07006c", "tertiary-fixed": "#e9ddff", "secondary-fixed": "#e1e0ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xl": "2.5rem", "margin-mobile": "1rem", "gutter-mobile": "1rem", "space-sm": "0.5rem", "gutter": "1.5rem", "space-md": "1rem", "space-lg": "1.5rem", "margin": "2rem", "space-xs": "0.25rem" }, fontFamily: { "label-sm": ["Inter"], "label-md": ["Inter"], "display-lg-mobile": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-md": ["Inter"], "body-lg": ["Inter"] }, fontSize: { "label-sm": ["0.6875rem", { "lineHeight": "1.3", "letterSpacing": "0.04em", "fontWeight": "600" }], "label-md": ["0.75rem", { "lineHeight": "1.35", "letterSpacing": "0.02em", "fontWeight": "500" }], "display-lg-mobile": ["2.25rem", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-sm": ["0.8125rem", { "lineHeight": "1.5", "fontWeight": "400" }], "headline-lg": ["2.25rem", { "lineHeight": "1.25", "letterSpacing": "-0.02em", "fontWeight": "600" }], "display-lg": ["3.5rem", { "lineHeight": "1.15", "letterSpacing": "-0.03em", "fontWeight": "700" }], "headline-sm": ["1.25rem", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-lg": ["0.875rem", { "lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-lg-mobile": ["1.75rem", { "lineHeight": "1.3", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-md": ["1.5rem", { "lineHeight": "1.35", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-md": ["0.9375rem", { "lineHeight": "1.55", "fontWeight": "400" }], "body-lg": ["1.125rem", { "lineHeight": "1.6", "fontWeight": "400" }] } } } };</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 overflow-y-auto"><div class="h-16 flex items-center px-6 gap-3"><img alt="Smart Study Planner Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBRLlnMx64DgQdaFI1eybN23Jx-Pnu4xXtHDt2G2_i9ZG1DpvRtxjvtMs-OammVdbyqOSAaHXueJAnDEo6GQFB3As0hBSDgA0c3j5laLwc66ixC_h0WxDMig_d4mW_eU8Lz5gy82YsDiuqTYGVLMsA7kLZSwfllks-EH1yKyUwOKtbHqDDwIaXX6-ddpHSdX9uLCJynATe8iVHTYizS5pCR6pbCC0HKtjF1YKo-3-8"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-primary font-bold">SmartStudy AI</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Autonomous Academic OS</span></div></div><div class="px-4 py-2"><div class="px-3 py-2 rounded-xl bg-surface-container-highest/60 flex items-center justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">school</span><span class="font-label-md text-label-md text-on-surface font-semibold">Academic Space</span></div><span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary text-on-secondary">Active</span></div></div><nav class="flex flex-col gap-1 px-4 py-3" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-sm"><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="dashboard" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-primary">insights</span><span class="font-label-lg text-label-lg">Dashboard</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant group-hover:bg-surface-container-lowest">Live</span></a><a aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded-lg transition-all group bg-primary-container text-on-primary-container font-semibold shadow-sm" data-path="subjects" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-secondary">menu_book</span><span class="font-label-lg text-label-lg">Subjects</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-semibold">6 Active</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="smart-timetable" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-primary">calendar_month</span><span class="font-label-lg text-label-lg">Smart Timetable</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">v3 Algo</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="assignments-and-deadlines" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-tertiary">assignment</span><span class="font-label-lg text-label-lg">Assignments</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-error text-on-error font-semibold">3 Due</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="ai-study-assistant" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-tertiary">neurology</span><span class="font-label-lg text-label-lg">AI Assistant</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-semibold">Online</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="progress-tracker" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-primary">stacked_line_chart</span><span class="font-label-lg text-label-lg">Progress Tracker</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">84%</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="code-and-github-docs" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-on-surface-variant">code</span><span class="font-label-lg text-label-lg">Code &amp; Docs</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">Repo</span></a></nav></div><div class="p-4 flex flex-col gap-2.5 bg-surface-container/70 mx-3 mb-4 rounded-xl shadow-sm"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">Academic Infrastructure</span><span class="material-symbols-outlined text-sm text-secondary">cloud_done</span></div><div class="flex items-center justify-between pt-1"><div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface">Supabase Cloud</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Connected</span></div><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface">AI Model</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Ready (v4.2)</span></div></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 flex items-center justify-between px-8 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-6"><div class="relative w-80"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span><input class="w-full h-10 pl-9 pr-12 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" placeholder="Search syllabus, lectures, code snippets..." type="text"/><span class="absolute right-3 top-1/2 -translate-y-1/2 font-label-sm text-label-sm text-outline px-1.5 py-0.5 rounded bg-surface-container-high">⌘K</span></div><div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-base">event_note</span><span class="font-label-md text-label-md font-semibold text-on-surface">Fall 2025 Semester</span><span class="h-1.5 w-1.5 rounded-full bg-secondary ml-1"></span></div></div><div class="flex items-center gap-4"><button aria-label="Notifications" class="relative h-10 w-10 flex items-center justify-center rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-2 right-2 h-2.5 w-2.5 rounded-full bg-error ring-2 ring-surface"></span></button><div class="h-8 w-[1px] bg-outline-variant/60 hidden sm:block"></div><div class="flex items-center gap-3 pl-1"><div class="flex flex-col text-right hidden sm:flex"><span class="font-label-lg text-label-lg font-semibold text-on-surface leading-tight">Alex Chen</span><span class="font-label-sm text-label-sm text-primary font-medium leading-tight">CS &amp; AI Scholar</span></div><img alt="Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-primary/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCghMk9kQc8m7U1RRBj110xmlWI8RN56QVmR4AZmdvSQsM7Y7kfP9T__5ODdouAsycWzCjGkMmuicIRNUaRQiymSyPXh3bq_y5CFZKDdm6HKj2c6qqZdyChw9_g8iX1wve2f-4Lu72-mtXQveMeRA-yYuUIAFjQV0DNiXuQaYJmzjVNO1OcJsNt9SwRWRcAZAbAN8hC-AXe6YmTl9XeqHXCpppK_mpHUUvnO2WNoY0"/></div></div></header><main class="flex-1 pt-16 bg-surface px-8 py-6 w-full"><div class="flex flex-col w-full pb-16">
+<!-- Top Ambient Luminous Glow (Contained) -->
+<div class="relative w-full">
+<div class="absolute -top-6 left-1/4 w-96 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-0 right-10 w-80 h-40 bg-secondary/10 rounded-full blur-2xl pointer-events-none -z-10"></div>
+</div>
+<!-- Header Banner & Action Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6">
+<div class="flex flex-col">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed">Active Curriculum</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+          Fall Semester 2025 • Phase II
+        </span>
+</div>
+<div class="flex items-baseline gap-3 mt-1">
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">Collegiate Subjects &amp; Syllabus Hub</h1>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">(6 Enrolled Courses)</span>
+</div>
+</div>
+<!-- Right Side Global Actions -->
+<div class="flex items-center gap-3 flex-wrap">
+<button class="flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container transition-all shadow-sm" id="exportSyllabusBtn">
+<span class="material-symbols-outlined text-lg text-secondary">sim_card_download</span>
+<span class="font-label-lg text-label-lg">Export Schedule</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-all shadow-md group" id="openNewSubjectModal">
+<span class="material-symbols-outlined text-xl transition-transform group-hover:rotate-90">add_circle</span>
+<span class="font-label-lg text-label-lg font-semibold tracking-wide">Enroll New Subject</span>
+</button>
+</div>
+</div>
+<!-- Search, Segment, and Filter Toolbar -->
+<div class="bg-surface-container-lowest rounded-xl p-3 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+<div class="flex items-center gap-3 w-full md:w-auto flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+<input class="w-full h-11 pl-10 pr-14 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none focus:bg-surface-container-lowest shadow-inner" id="courseSearchInput" placeholder="Filter by subject title, code (e.g. CS-301), or faculty..." type="text"/>
+<div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 pointer-events-none">
+<kbd class="font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant px-1.5 py-0.5 rounded">⌘</kbd>
+<kbd class="font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant px-1.5 py-0.5 rounded">F</kbd>
+</div>
+</div>
+<div class="hidden xl:flex items-center gap-1 bg-surface-container-low p-1 rounded-lg">
+<button class="dept-filter-btn px-3 py-1.5 rounded-md font-label-md text-label-md bg-surface-container-lowest text-primary font-semibold shadow-xs" data-dept="all">All Fields</button>
+<button class="dept-filter-btn px-3 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface" data-dept="CS">CompSci</button>
+<button class="dept-filter-btn px-3 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface" data-dept="Math">Mathematics</button>
+<button class="dept-filter-btn px-3 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface" data-dept="Physics">Physics</button>
+<button class="dept-filter-btn px-3 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface" data-dept="Humanities">Humanities</button>
+</div>
+</div>
+<!-- Quick Layout Toggles & Semesters -->
+<div class="flex items-center gap-3 w-full md:w-auto justify-end">
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-lg text-on-surface">
+<span class="material-symbols-outlined text-secondary text-base">school</span>
+<select class="bg-transparent font-label-md text-label-md text-on-surface font-semibold focus:outline-none cursor-pointer" id="semesterSelect">
+<option value="fall25">Semester 5 (Fall 2025)</option>
+<option value="spring25">Semester 4 (Spring 2025)</option>
+<option value="fall24">Semester 3 (Fall 2024)</option>
+</select>
+</div>
+<div class="flex items-center bg-surface-container-low rounded-lg p-0.5">
+<button class="p-1.5 rounded-md bg-surface-container-lowest text-primary shadow-xs" title="Grid View">
+<span class="material-symbols-outlined text-lg">grid_view</span>
+</button>
+<button class="p-1.5 rounded-md text-on-surface-variant hover:text-on-surface" title="List View">
+<span class="material-symbols-outlined text-lg">view_list</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Subject Grid (6 Collegiate Course Cards) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="subjectsContainer">
+<!-- Card 1: CS301 -->
+<div class="subject-card group bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-code="CS301" data-dept="CS" data-name="Advanced Data Structures &amp; Algorithms">
+<div>
+<div class="flex items-start justify-between gap-3 mb-3">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-sm text-label-sm font-bold px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed">CS301</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">4 Credits</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Goal: A</span>
+</div>
+<div class="relative">
+<button class="card-menu-btn p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-low transition-colors" data-id="CS301">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+<div class="hidden absolute right-0 top-8 w-40 bg-surface-container-lowest shadow-xl rounded-xl py-1.5 z-20" id="menu-CS301">
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-low flex items-center gap-2" onclick="editSubject('CS301')">
+<span class="material-symbols-outlined text-sm text-primary">edit</span> Edit Subject
+              </button>
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-low flex items-center gap-2" onclick="viewSyllabus('CS301')">
+<span class="material-symbols-outlined text-sm text-secondary">menu_book</span> Syllabus Plan
+              </button>
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-error hover:bg-error-container/40 flex items-center gap-2" onclick="deleteSubject('CS301')">
+<span class="material-symbols-outlined text-sm">delete</span> Drop Subject
+              </button>
+</div>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight mb-2 group-hover:text-primary transition-colors">
+          Advanced Data Structures &amp; Algorithms
+        </h3>
+<!-- Professor / Department Metadata -->
+<div class="flex items-center gap-3 mb-4">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Portrait photo of Professor Dr. Aris Thorne, a distinguished academic in computer science wearing circular spectacles and a tweed jacket in an academic office with bookshelves." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6db-dX8BeraLioaY6xdQkwBgpxmIXX9Wl5eJbq18GffpfpN9eT6wi4C9diBz3E8vzwqRxDsNMrZfH0GagTavrSk76BXNDIJsX5Kjq_dswfhlaZkzglzzXeMp-daLJffEB-VtLJO7GdWvikj-LdtxEzw8vmq3aJTq_hDXANFom16NU2M3go4ITSTqjKWqnd8faoIirdAL86YZaQWzG4lTSzu-HAT-otUNvnpRSTmM"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Prof. Dr. Aris Thorne</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dept. of Computer Science &amp; AI</span>
+</div>
+</div>
+<!-- Academic Progress & Units Metric -->
+<div class="bg-surface-container-low rounded-lg p-3 mb-4">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Syllabus Completion</span>
+<span class="font-label-sm text-label-sm font-bold text-primary">5 / 6 Units (75%)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-700" style="width: 75%"></div>
+</div>
+</div>
+<!-- Course Meta Matrix -->
+<div class="grid grid-cols-2 gap-2 text-on-surface-variant font-label-sm text-label-sm mb-4">
+<div class="flex items-center gap-2 bg-surface-container-lowest p-2 rounded-md">
+<span class="material-symbols-outlined text-base text-secondary">event</span>
+<div>
+<p class="text-outline text-label-sm">Final Exam</p>
+<p class="font-semibold text-on-surface">Nov 14, 2025</p>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest p-2 rounded-md">
+<span class="material-symbols-outlined text-base text-tertiary">analytics</span>
+<div>
+<p class="text-outline text-label-sm">Difficulty</p>
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 bg-surface-container-lowest">
+<span class="font-label-sm text-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 14 Days Remaining
+        </span>
+<button class="font-label-md text-label-md font-semibold text-primary hover:text-primary-container flex items-center gap-1 transition-transform group-hover:translate-x-1" onclick="viewSyllabus('CS301')">
+          Open Courseware <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 2: MAT210 -->
+<div class="subject-card group bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-code="MAT210" data-dept="Math" data-name="Discrete Mathematics">
+<div>
+<div class="flex items-start justify-between gap-3 mb-3">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-sm text-label-sm font-bold px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed">MAT210</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">3 Credits</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Goal: A</span>
+</div>
+<div class="relative">
+<button class="card-menu-btn p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-low transition-colors" data-id="MAT210">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+<div class="hidden absolute right-0 top-8 w-40 bg-surface-container-lowest shadow-xl rounded-xl py-1.5 z-20" id="menu-MAT210">
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-low flex items-center gap-2" onclick="editSubject('MAT210')">
+<span class="material-symbols-outlined text-sm text-primary">edit</span> Edit Subject
+              </button>
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-low flex items-center gap-2" onclick="viewSyllabus('MAT210')">
+<span class="material-symbols-outlined text-sm text-secondary">menu_book</span> Syllabus Plan
+              </button>
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-error hover:bg-error-container/40 flex items-center gap-2" onclick="deleteSubject('MAT210')">
+<span class="material-symbols-outlined text-sm">delete</span> Drop Subject
+              </button>
+</div>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight mb-2 group-hover:text-primary transition-colors">
+          Discrete Mathematics &amp; Logic
+        </h3>
+<div class="flex items-center gap-3 mb-4">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Portrait photo of Professor Elena Rostova smiling gently in front of a green chalkboard filled with graph theory diagrams and propositional logic equations." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXP5Y5EuJsgdBgQFvtjK9cmQ4DJm7XD3hOyVMCoBiZTRmA0-n0VRfCunIA_KApTIQnFZ0OBbGJG-1kNagH47nHHjfkaEDSkHW5w35XxvMoyXV4znohG2IpMS1h4mLjZAIEklbua3LfkXedFtnP2ZRbaLcHyh_ZenuPZAaM1glcDgZ2iab9iOpGXXNKuB5Ha5NAJJJwpHJWbaaAcbQuFo7jr8VlKU2_m-2upB0uPrA"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Prof. Elena Rostova</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dept. of Mathematics &amp; Combinatorics</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3 mb-4">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Syllabus Completion</span>
+<span class="font-label-sm text-label-sm font-bold text-secondary">4 / 5 Units (60%)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary rounded-full transition-all duration-700" style="width: 60%"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 text-on-surface-variant font-label-sm text-label-sm mb-4">
+<div class="flex items-center gap-2 bg-surface-container-lowest p-2 rounded-md">
+<span class="material-symbols-outlined text-base text-secondary">event</span>
+<div>
+<p class="text-outline text-label-sm">Final Exam</p>
+<p class="font-semibold text-on-surface">Nov 18, 2025</p>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest p-2 rounded-md">
+<span class="material-symbols-outlined text-base text-tertiary">analytics</span>
+<div>
+<p class="text-outline text-label-sm">Difficulty</p>
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs text-outline-variant">star</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 bg-surface-container-lowest">
+<span class="font-label-sm text-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 18 Days Remaining
+        </span>
+<button class="font-label-md text-label-md font-semibold text-secondary hover:text-secondary-container flex items-center gap-1 transition-transform group-hover:translate-x-1" onclick="viewSyllabus('MAT210')">
+          Open Courseware <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 3: PHY102 -->
+<div class="subject-card group bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-code="PHY102" data-dept="Physics" data-name="Electromagnetism &amp; Optics">
+<div>
+<div class="flex items-start justify-between gap-3 mb-3">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-sm text-label-sm font-bold px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed">PHY102</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">4 Credits</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold">Goal: B+</span>
+</div>
+<div class="relative">
+<button class="card-menu-btn p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-low transition-colors" data-id="PHY102">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+<div class="hidden absolute right-0 top-8 w-40 bg-surface-container-lowest shadow-xl rounded-xl py-1.5 z-20" id="menu-PHY102">
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-low flex items-center gap-2" onclick="editSubject('PHY102')">
+<span class="material-symbols-outlined text-sm text-primary">edit</span> Edit Subject
+              </button>
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-low flex items-center gap-2" onclick="viewSyllabus('PHY102')">
+<span class="material-symbols-outlined text-sm text-secondary">menu_book</span> Syllabus Plan
+              </button>
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-error hover:bg-error-container/40 flex items-center gap-2" onclick="deleteSubject('PHY102')">
+<span class="material-symbols-outlined text-sm">delete</span> Drop Subject
+              </button>
+</div>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight mb-2 group-hover:text-primary transition-colors">
+          Electromagnetism &amp; Applied Optics
+        </h3>
+<div class="flex items-center gap-3 mb-4">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Portrait photo of Professor Marcus Vance in an engineering physics laboratory with optical laser benches and magnetic coils softly illuminated in background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1gfpT9uD8zN27oLprvSnlDsxPTbuPf12wzonMEGKcJZzK3BZ11vESwE4RdY7dvh3I93RgSDURKfpaauiuadPc6ZLdsi3XHEWIq7dzlU49pbkAt6Fw37HQkKw05zzTgC_L1nQ49UVLO6XyCAOZQ24nNhrNUWhNLHoiC4tVFCYLTZ7ZBt1R6rIz68qtRYBRRVomZkRa0r9HraOEzev2oGhpb4NwhTQMAHriMmwFRb0"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Prof. Marcus Vance</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dept. of Applied Physics</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3 mb-4">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Syllabus Completion</span>
+<span class="font-label-sm text-label-sm font-bold text-amber-600">3 / 6 Units (40%)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-amber-500 rounded-full transition-all duration-700" style="width: 40%"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 text-on-surface-variant font-label-sm text-label-sm mb-4">
+<div class="flex items-center gap-2 bg-surface-container-lowest p-2 rounded-md">
+<span class="material-symbols-outlined text-base text-secondary">event</span>
+<div>
+<p class="text-outline text-label-sm">Final Exam</p>
+<p class="font-semibold text-on-surface">Nov 22, 2025</p>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest p-2 rounded-md">
+<span class="material-symbols-outlined text-base text-tertiary">analytics</span>
+<div>
+<p class="text-outline text-label-sm">Difficulty</p>
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs text-outline-variant">star</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 bg-surface-container-lowest">
+<span class="font-label-sm text-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 22 Days Remaining
+        </span>
+<button class="font-label-md text-label-md font-semibold text-tertiary hover:text-tertiary-container flex items-center gap-1 transition-transform group-hover:translate-x-1" onclick="viewSyllabus('PHY102')">
+          Open Courseware <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 4: SWE250 -->
+<div class="subject-card group bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-code="SWE250" data-dept="CS" data-name="Software Engineering &amp; Agile">
+<div>
+<div class="flex items-start justify-between gap-3 mb-3">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-sm text-label-sm font-bold px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed">SWE250</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">3 Credits</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Goal: A+</span>
+</div>
+<div class="relative">
+<button class="card-menu-btn p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-low transition-colors" data-id="SWE250">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+<div class="hidden absolute right-0 top-8 w-40 bg-surface-container-lowest shadow-xl rounded-xl py-1.5 z-20" id="menu-SWE250">
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-low flex items-center gap-2" onclick="editSubject('SWE250')">
+<span class="material-symbols-outlined text-sm text-primary">edit</span> Edit Subject
+              </button>
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-low flex items-center gap-2" onclick="viewSyllabus('SWE250')">
+<span class="material-symbols-outlined text-sm text-secondary">menu_book</span> Syllabus Plan
+              </button>
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-error hover:bg-error-container/40 flex items-center gap-2" onclick="deleteSubject('SWE250')">
+<span class="material-symbols-outlined text-sm">delete</span> Drop Subject
+              </button>
+</div>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight mb-2 group-hover:text-primary transition-colors">
+          Software Engineering &amp; Agile Architecture
+        </h3>
+<div class="flex items-center gap-3 mb-4">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Portrait photo of Professor Sarah Jenkins, professional tech lecturer with warm smile, modern conference room backdrop with agile whiteboard kanban markers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl9f8au_wRYtjGT4zJadyTGrOoQKiX3ZY42666fbggU-JJsdr8OplG_iGqZ7_Ez3xRz5qLBORdlrjmy79AAOHxU4G1BAJwOfh5S8Z79QqnzfEQSKC8uXGZopzaREraubmtrESS0zTGfbWQfwNpZ3mzXaaRJmbwH5zJD-VgnaJf6ae3xh7uc-Qlpgl-sEJ_T-KeAd8JKOfIXHwRgL0vgXML9qhNNnDITo9Bk7DiJHU"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Prof. Sarah Jenkins</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Software Systems Institute</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3 mb-4">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Syllabus Completion</span>
+<span class="font-label-sm text-label-sm font-bold text-emerald-600">5 / 5 Units (85%)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-emerald-500 rounded-full transition-all duration-700" style="width: 85%"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 text-on-surface-variant font-label-sm text-label-sm mb-4">
+<div class="flex items-center gap-2 bg-surface-container-lowest p-2 rounded-md">
+<span class="material-symbols-outlined text-base text-secondary">event</span>
+<div>
+<p class="text-outline text-label-sm">Final Exam</p>
+<p class="font-semibold text-on-surface">Nov 28, 2025</p>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest p-2 rounded-md">
+<span class="material-symbols-outlined text-base text-tertiary">analytics</span>
+<div>
+<p class="text-outline text-label-sm">Difficulty</p>
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs text-outline-variant">star</span>
+<span class="material-symbols-outlined text-xs text-outline-variant">star</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 bg-surface-container-lowest">
+<span class="font-label-sm text-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 28 Days Remaining
+        </span>
+<button class="font-label-md text-label-md font-semibold text-primary hover:text-primary-container flex items-center gap-1 transition-transform group-hover:translate-x-1" onclick="viewSyllabus('SWE250')">
+          Open Courseware <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 5: AI401 -->
+<div class="subject-card group bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-code="AI401" data-dept="CS" data-name="Introduction to Artificial Intelligence">
+<div>
+<div class="flex items-start justify-between gap-3 mb-3">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-sm text-label-sm font-bold px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed">AI401</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">4 Credits</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Goal: A</span>
+</div>
+<div class="relative">
+<button class="card-menu-btn p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-low transition-colors" data-id="AI401">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+<div class="hidden absolute right-0 top-8 w-40 bg-surface-container-lowest shadow-xl rounded-xl py-1.5 z-20" id="menu-AI401">
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-low flex items-center gap-2" onclick="editSubject('AI401')">
+<span class="material-symbols-outlined text-sm text-primary">edit</span> Edit Subject
+              </button>
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-low flex items-center gap-2" onclick="viewSyllabus('AI401')">
+<span class="material-symbols-outlined text-sm text-secondary">menu_book</span> Syllabus Plan
+              </button>
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-error hover:bg-error-container/40 flex items-center gap-2" onclick="deleteSubject('AI401')">
+<span class="material-symbols-outlined text-sm">delete</span> Drop Subject
+              </button>
+</div>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight mb-2 group-hover:text-primary transition-colors">
+          Introduction to Artificial Intelligence
+        </h3>
+<div class="flex items-center gap-3 mb-4">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Portrait photo of Professor Kenji Sato, deep learning researcher with attentive gaze, robotic arm prototype and computational screens in an advanced university lab." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApAvFepycnurN2FPlrXJ6PHVEl3CzayXVg6zL8K3dnVZofXqF654Q01-cUFBWJVqqLnt5ueaxpIT734n-bH4IfaINWhat9pGOQJbWI1TRDG-AY7ZQ2oPYLE_LpVL6QOk8acoHTquemuJRD8u3qGlQODFeDyakI21C2d-NIMD0zb0qKG2w4xlOIwmGbD-HJV7uoC9o1CmFRLa1Z6UyyiBoIak7k5OmDfH3VDOzAEWg"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Prof. Kenji Sato</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Cognitive Science &amp; Neural Computing</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3 mb-4">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Syllabus Completion</span>
+<span class="font-label-sm text-label-sm font-bold text-tertiary">3 / 6 Units (50%)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary rounded-full transition-all duration-700" style="width: 50%"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 text-on-surface-variant font-label-sm text-label-sm mb-4">
+<div class="flex items-center gap-2 bg-surface-container-lowest p-2 rounded-md">
+<span class="material-symbols-outlined text-base text-secondary">event</span>
+<div>
+<p class="text-outline text-label-sm">Final Exam</p>
+<p class="font-semibold text-on-surface">Dec 02, 2025</p>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest p-2 rounded-md">
+<span class="material-symbols-outlined text-base text-tertiary">analytics</span>
+<div>
+<p class="text-outline text-label-sm">Difficulty</p>
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 bg-surface-container-lowest">
+<span class="font-label-sm text-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 32 Days Remaining
+        </span>
+<button class="font-label-md text-label-md font-semibold text-tertiary hover:text-tertiary-container flex items-center gap-1 transition-transform group-hover:translate-x-1" onclick="viewSyllabus('AI401')">
+          Open Courseware <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 6: ENG105 -->
+<div class="subject-card group bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-code="ENG105" data-dept="Humanities" data-name="Technical Communications">
+<div>
+<div class="flex items-start justify-between gap-3 mb-3">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-sm text-label-sm font-bold px-2 py-0.5 rounded bg-surface-container-high text-on-surface">ENG105</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">2 Credits</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Goal: A</span>
+</div>
+<div class="relative">
+<button class="card-menu-btn p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-low transition-colors" data-id="ENG105">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+<div class="hidden absolute right-0 top-8 w-40 bg-surface-container-lowest shadow-xl rounded-xl py-1.5 z-20" id="menu-ENG105">
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-low flex items-center gap-2" onclick="editSubject('ENG105')">
+<span class="material-symbols-outlined text-sm text-primary">edit</span> Edit Subject
+              </button>
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-low flex items-center gap-2" onclick="viewSyllabus('ENG105')">
+<span class="material-symbols-outlined text-sm text-secondary">menu_book</span> Syllabus Plan
+              </button>
+<button class="w-full text-left px-3 py-1.5 font-label-md text-label-md text-error hover:bg-error-container/40 flex items-center gap-2" onclick="deleteSubject('ENG105')">
+<span class="material-symbols-outlined text-sm">delete</span> Drop Subject
+              </button>
+</div>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight mb-2 group-hover:text-primary transition-colors">
+          Technical &amp; Scholarly Communications
+        </h3>
+<div class="flex items-center gap-3 mb-4">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Portrait photo of Professor Claire Adams with warm expression in an academic study room lined with peer-reviewed journals and soft daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtwdysZ8Wvah1sYibmEAaUe3ehKNoeiWFcyhwz8-MbPp3T1ImpzzYgrswBqn8JoBUDipymx0q7efKC3WU6e0D6xgkOhTRXf-9UXo2kfrQCW_5Uhu3UpIK9uRkk5KZWEVw_c1nnj0avg3JkcmCQPRaO6JMWYducsuS0RTFHdGfpeLZg3CLtSqRyx-DWY1l18czIy6jKYFzuVbyArNEB3sp87ArEP7gvaIBTevZ_Djo"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Prof. Claire Adams</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dept. of English &amp; Research Writing</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3 mb-4">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Syllabus Completion</span>
+<span class="font-label-sm text-label-sm font-bold text-emerald-600">4 / 4 Units (90%)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-emerald-500 rounded-full transition-all duration-700" style="width: 90%"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 text-on-surface-variant font-label-sm text-label-sm mb-4">
+<div class="flex items-center gap-2 bg-surface-container-lowest p-2 rounded-md">
+<span class="material-symbols-outlined text-base text-secondary">event</span>
+<div>
+<p class="text-outline text-label-sm">Final Exam</p>
+<p class="font-semibold text-on-surface">Dec 06, 2025</p>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest p-2 rounded-md">
+<span class="material-symbols-outlined text-base text-tertiary">analytics</span>
+<div>
+<p class="text-outline text-label-sm">Difficulty</p>
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs text-outline-variant">star</span>
+<span class="material-symbols-outlined text-xs text-outline-variant">star</span>
+<span class="material-symbols-outlined text-xs text-outline-variant">star</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 bg-surface-container-lowest">
+<span class="font-label-sm text-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 36 Days Remaining
+        </span>
+<button class="font-label-md text-label-md font-semibold text-primary hover:text-primary-container flex items-center gap-1 transition-transform group-hover:translate-x-1" onclick="viewSyllabus('ENG105')">
+          Open Courseware <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Metric Insights Overlap Strip -->
+<div class="mt-8 bg-surface-container-lowest rounded-2xl p-6 shadow-sm flex flex-col xl:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">auto_graph</span>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm text-on-surface font-bold">Mid-Term Academic Health: Optimal</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">66.6% overall curriculum mastery verified by AI active-recall benchmarks.</p>
+</div>
+</div>
+<!-- Inline SVG Progress Radial Matrix -->
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<svg class="w-10 h-10 -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="85, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">SWE250 Peak</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">85% Prepared</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<svg class="w-10 h-10 -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-amber-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="40, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">PHY102 Caution</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">40% Prepared</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Summary Collegiate Footer Bar -->
+<div class="mt-4 bg-surface-container-high rounded-xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+<div class="flex items-center gap-6 flex-wrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">stars</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Total Credits:</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">20 Credits</span>
+</div>
+<div class="h-4 w-[1px] bg-outline-variant/60 hidden md:block"></div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-xl">grade</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Mean Target GPA:</span>
+<span class="font-label-lg text-label-lg font-bold text-primary">3.88 / 4.0</span>
+</div>
+<div class="h-4 w-[1px] bg-outline-variant/60 hidden md:block"></div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-xl">collections_bookmark</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Total Units:</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">32 Modules</span>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest px-3 py-1.5 rounded-lg shadow-2xs">
+<span class="material-symbols-outlined text-secondary text-lg">date_range</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Exam Window:</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-bold">Nov 14 – Dec 06</span>
+</div>
+</div>
+<!-- Interactive Add / Edit Subject Modal Backdrop & Container -->
+<div class="fixed inset-0 bg-on-surface/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" id="subjectModal">
+<div class="bg-surface-container-lowest rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[942px]">
+<!-- Modal Header -->
+<div class="px-6 py-5 bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">menu_book</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold" id="modalTitle">Add Academic Course</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Configure course credits, syllabus scope, and faculty info</p>
+</div>
+</div>
+<button class="h-9 w-9 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container transition-colors" id="closeModalBtn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body Form -->
+<form class="p-6 overflow-y-auto flex flex-col gap-4" id="subjectForm">
+<input id="editSubjectOriginalCode" type="hidden" value=""/>
+<!-- Name & Code -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="md:col-span-2 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Subject Title *</label>
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest" id="formSubjectName" placeholder="e.g. Distributed Operating Systems" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Course Code *</label>
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline uppercase focus:outline-none focus:bg-surface-container-lowest" id="formSubjectCode" placeholder="CS-420" required="" type="text"/>
+</div>
+</div>
+<!-- Instructor & Department -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Primary Professor / Instructor</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">person</span>
+<input class="w-full h-11 pl-10 pr-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest" id="formInstructor" placeholder="Prof. Alexandra Rivera" required="" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Department</label>
+<select class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest cursor-pointer" id="formDepartment">
+<option value="CS">Computer Science</option>
+<option value="Math">Mathematics</option>
+<option value="Physics">Applied Physics</option>
+<option value="Humanities">Humanities &amp; Social Sci</option>
+</select>
+</div>
+</div>
+<!-- Credits, Target Grade, Units -->
+<div class="grid grid-cols-3 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Credits (ECTS/US)</label>
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest" id="formCredits" max="12" min="1" type="number" value="4"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Target Grade</label>
+<select class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest cursor-pointer" id="formTargetGrade">
+<option value="A+">A+ (Honors - 4.0)</option>
+<option selected="" value="A">A (Excellent - 3.8)</option>
+<option value="B+">B+ (Good - 3.4)</option>
+<option value="B">B (Satisfactory - 3.0)</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Syllabus Units</label>
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest" id="formUnitsCount" max="20" min="1" type="number" value="6"/>
+</div>
+</div>
+<!-- Exam Date & Difficulty Rating -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Final Examination Date</label>
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest" id="formExamDate" type="date" value="2025-11-25"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Difficulty Rating</label>
+<span class="font-label-sm text-label-sm font-bold text-secondary" id="difficultyDisplay">4 / 5 (Challenging)</span>
+</div>
+<input class="w-full h-11 accent-primary cursor-pointer" id="formDifficulty" max="5" min="1" type="range" value="4"/>
+</div>
+</div>
+<!-- AI Course Assistant Sync Option -->
+<div class="p-3.5 rounded-xl bg-tertiary-fixed/30 flex items-center justify-between mt-2">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-2xl">neurology</span>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Autonomous AI Study Generation</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Auto-generate flashcards and test recall schedules from this syllabus</p>
+</div>
+</div>
+<input checked="" class="h-5 w-5 accent-tertiary rounded cursor-pointer" type="checkbox"/>
+</div>
+<!-- Modal Footer Actions -->
+<div class="flex items-center justify-end gap-3 pt-4 bg-surface-container-lowest">
+<button class="px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" id="cancelModalBtn" type="button">
+            Cancel
+          </button>
+<button class="px-5 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-all shadow-md font-label-lg text-label-lg font-semibold flex items-center gap-2" type="submit">
+<span class="material-symbols-outlined text-lg">save</span>
+<span>Save Course Details</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Client-side Interactive Script -->
+<script>
+    (function initSubjectManager() {
+      // DOM Elements
+      const modal = document.getElementById('subjectModal');
+      const openModalBtn = document.getElementById('openNewSubjectModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const cancelModalBtn = document.getElementById('cancelModalBtn');
+      const subjectForm = document.getElementById('subjectForm');
+      const searchInput = document.getElementById('courseSearchInput');
+      const deptButtons = document.querySelectorAll('.dept-filter-btn');
+      const difficultyRange = document.getElementById('formDifficulty');
+      const difficultyDisplay = document.getElementById('difficultyDisplay');
+      const modalTitle = document.getElementById('modalTitle');
+      const exportBtn = document.getElementById('exportSyllabusBtn');
+
+      // Modal Controls
+      function openModal(isEdit = false, subjectCode = '') {
+        modal.classList.remove('hidden');
+        if (isEdit) {
+          modalTitle.textContent = 'Edit Academic Course (' + subjectCode + ')';
+          document.getElementById('editSubjectOriginalCode').value = subjectCode;
+          // Prefill dummy values
+          document.getElementById('formSubjectCode').value = subjectCode;
+          document.getElementById('formSubjectName').value = 'Updated: ' + subjectCode + ' Course';
+        } else {
+          modalTitle.textContent = 'Enroll New Subject';
+          document.getElementById('editSubjectOriginalCode').value = '';
+          subjectForm.reset();
+        }
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+      }
+
+      openModalBtn.addEventListener('click', () => openModal(false));
+      closeModalBtn.addEventListener('click', closeModal);
+      cancelModalBtn.addEventListener('click', closeModal);
+
+      // Keyboard Shortcut ⌘F / Ctrl+F focus
+      window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'f') {
+          e.preventDefault();
+          searchInput.focus();
+        }
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      // Filter Cards via Search
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        const cards = document.querySelectorAll('.subject-card');
+        cards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          if (text.includes(query)) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+
+      // Department Filter Pills
+      deptButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          deptButtons.forEach(b => {
+            b.classList.remove('bg-surface-container-lowest', 'text-primary', 'font-semibold', 'shadow-xs');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-surface-container-lowest', 'text-primary', 'font-semibold', 'shadow-xs');
+          btn.classList.remove('text-on-surface-variant');
+
+          const dept = btn.getAttribute('data-dept');
+          const cards = document.querySelectorAll('.subject-card');
+          cards.forEach(card => {
+            if (dept === 'all' || card.getAttribute('data-dept') === dept) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Difficulty Range Label Sync
+      const difficultyLabels = {
+        '1': '1 / 5 (Introductory)',
+        '2': '2 / 5 (Moderate)',
+        '3': '3 / 5 (Intermediate)',
+        '4': '4 / 5 (Challenging)',
+        '5': '5 / 5 (Rigorous / Advanced)'
+      };
+      difficultyRange.addEventListener('input', (e) => {
+        difficultyDisplay.textContent = difficultyLabels[e.target.value] || '3 / 5';
+      });
+
+      // Three-dot Dropdown Actions
+      document.querySelectorAll('.card-menu-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute('data-id');
+          const targetMenu = document.getElementById('menu-' + id);
+          document.querySelectorAll('[id^="menu-"]').forEach(m => {
+            if (m !== targetMenu) m.classList.add('hidden');
+          });
+          targetMenu.classList.toggle('hidden');
+        });
+      });
+
+      // Close dropdowns on outside click
+      document.addEventListener('click', () => {
+        document.querySelectorAll('[id^="menu-"]').forEach(m => m.classList.add('hidden'));
+      });
+
+      // Form Submit (Mock CRUD Create & Update)
+      subjectForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = document.getElementById('formSubjectCode').value.toUpperCase().trim();
+        const name = document.getElementById('formSubjectName').value.trim();
+        const instructor = document.getElementById('formInstructor').value.trim();
+        const credits = document.getElementById('formCredits').value;
+        const targetGrade = document.getElementById('formTargetGrade').value;
+        const dept = document.getElementById('formDepartment').value;
+        const isEditing = Boolean(document.getElementById('editSubjectOriginalCode').value);
+
+        if (isEditing) {
+          alert(`Subject ${code} successfully updated in database.`);
+        } else {
+          // Dynamic Add Feedback
+          alert(`Subject ${code}: "${name}" successfully enrolled under ${instructor}.`);
+        }
+        closeModal();
+      });
+
+      // Export Action Feedback
+      exportBtn.addEventListener('click', () => {
+        const dummyICS = "BEGIN:VCALENDAR\\nVERSION:2.0\\nPRODID:SmartStudyAI\\nEND:VCALENDAR";
+        const blob = new Blob([dummyICS], { type: 'text/calendar' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "fall_2025_academic_schedule.ics";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Global window helpers for menu buttons
+      window.editSubject = function(code) {
+        openModal(true, code);
+      };
+
+      window.deleteSubject = function(code) {
+        if (confirm(`Are you certain you wish to drop course ${code}? This will purge associated active-recall cards.`)) {
+          const card = document.querySelector(`.subject-card[data-code="${code}"]`);
+          if (card) {
+            card.style.opacity = '0';
+            setTimeout(() => card.remove(), 250);
+          }
+        }
+      };
+
+      window.viewSyllabus = function(code) {
+        alert(`Opening autonomous syllabus units and weekly assignment milestones for ${code}.`);
+      };
+
+    })();
+  </script>
+</div></main></div></body></html>

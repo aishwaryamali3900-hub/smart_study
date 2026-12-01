@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color Tokens from Stitch Academic Indigo/Violet System */
+  --color-on-primary: #ffffff;
+  --color-primary-fixed-dim: #b4c5ff;
+  --color-secondary-container: #6063ee;
+  --color-surface-container-lowest: #ffffff;
+  --color-outline: #737686;
+  --color-tertiary: #632ecd;
+  --color-surface-container-high: #e2e7ff;
+  --color-secondary-fixed-dim: #c0c1ff;
+  --color-surface: #faf8ff;
+  --color-error: #ba1a1a;
+  --color-surface-bright: #faf8ff;
+  --color-on-tertiary-container: #f6edff;
+  --color-primary-container: #2563eb;
+  --color-on-tertiary-fixed: #23005c;
+  --color-surface-container-highest: #dae2fd;
+  --color-on-secondary-fixed-variant: #2f2ebe;
+  --color-surface-tint: #0053db;
+  --color-tertiary-fixed-dim: #d0bcff;
+  --color-outline-variant: #c3c6d7;
+  --color-surface-container-low: #f2f3ff;
+  --color-on-error: #ffffff;
+  --color-surface-container: #eaedff;
+  --color-surface-dim: #d2d9f4;
+  --color-primary-fixed: #dbe1ff;
+  --color-on-secondary-container: #fffbff;
+  --color-tertiary-container: #7d4ce7;
+  --color-on-surface-variant: #434655;
+  --color-primary: #004ac6;
+  --color-on-primary-fixed: #00174b;
+  --color-background: #faf8ff;
+  --color-error-container: #ffdad6;
+  --color-inverse-primary: #b4c5ff;
+  --color-on-secondary: #ffffff;
+  --color-secondary: #4648d4;
+  --color-on-primary-fixed-variant: #003ea8;
+  --color-surface-variant: #dae2fd;
+  --color-on-tertiary-fixed-variant: #5516be;
+  --color-inverse-on-surface: #eef0ff;
+  --color-on-error-container: #93000a;
+  --color-on-surface: #131b2e;
+  --color-inverse-surface: #283044;
+  --color-on-background: #131b2e;
+  --color-on-primary-container: #eeefff;
+  --color-on-tertiary: #ffffff;
+  --color-on-secondary-fixed: #07006c;
+  --color-tertiary-fixed: #e9ddff;
+  --color-secondary-fixed: #e1e0ff;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  user-select: none;
+}
+
+.material-symbols-filled {
+  font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
+  user-select: none;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(115, 118, 134, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(115, 118, 134, 0.45);
+}

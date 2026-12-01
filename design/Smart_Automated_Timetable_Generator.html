@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary": "#ffffff", "primary-fixed-dim": "#b4c5ff", "secondary-container": "#6063ee", "surface-container-lowest": "#ffffff", "outline": "#737686", "tertiary": "#632ecd", "surface-container-high": "#e2e7ff", "secondary-fixed-dim": "#c0c1ff", "surface": "#faf8ff", "error": "#ba1a1a", "surface-bright": "#faf8ff", "on-tertiary-container": "#f6edff", "primary-container": "#2563eb", "on-tertiary-fixed": "#23005c", "surface-container-highest": "#dae2fd", "on-secondary-fixed-variant": "#2f2ebe", "surface-tint": "#0053db", "tertiary-fixed-dim": "#d0bcff", "outline-variant": "#c3c6d7", "surface-container-low": "#f2f3ff", "on-error": "#ffffff", "surface-container": "#eaedff", "surface-dim": "#d2d9f4", "primary-fixed": "#dbe1ff", "on-secondary-container": "#fffbff", "tertiary-container": "#7d4ce7", "on-surface-variant": "#434655", "primary": "#004ac6", "on-primary-fixed": "#00174b", "background": "#faf8ff", "error-container": "#ffdad6", "inverse-primary": "#b4c5ff", "on-secondary": "#ffffff", "secondary": "#4648d4", "on-primary-fixed-variant": "#003ea8", "surface-variant": "#dae2fd", "on-tertiary-fixed-variant": "#5516be", "inverse-on-surface": "#eef0ff", "on-error-container": "#93000a", "on-surface": "#131b2e", "inverse-surface": "#283044", "on-background": "#131b2e", "on-primary-container": "#eeefff", "on-tertiary": "#ffffff", "on-secondary-fixed": "#07006c", "tertiary-fixed": "#e9ddff", "secondary-fixed": "#e1e0ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xl": "2.5rem", "margin-mobile": "1rem", "gutter-mobile": "1rem", "space-sm": "0.5rem", "gutter": "1.5rem", "space-md": "1rem", "space-lg": "1.5rem", "margin": "2rem", "space-xs": "0.25rem" }, fontFamily: { "label-sm": ["Inter"], "label-md": ["Inter"], "display-lg-mobile": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-md": ["Inter"], "body-lg": ["Inter"] }, fontSize: { "label-sm": ["0.6875rem", { "lineHeight": "1.3", "letterSpacing": "0.04em", "fontWeight": "600" }], "label-md": ["0.75rem", { "lineHeight": "1.35", "letterSpacing": "0.02em", "fontWeight": "500" }], "display-lg-mobile": ["2.25rem", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-sm": ["0.8125rem", { "lineHeight": "1.5", "fontWeight": "400" }], "headline-lg": ["2.25rem", { "lineHeight": "1.25", "letterSpacing": "-0.02em", "fontWeight": "600" }], "display-lg": ["3.5rem", { "lineHeight": "1.15", "letterSpacing": "-0.03em", "fontWeight": "700" }], "headline-sm": ["1.25rem", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-lg": ["0.875rem", { "lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-lg-mobile": ["1.75rem", { "lineHeight": "1.3", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-md": ["1.5rem", { "lineHeight": "1.35", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-md": ["0.9375rem", { "lineHeight": "1.55", "fontWeight": "400" }], "body-lg": ["1.125rem", { "lineHeight": "1.6", "fontWeight": "400" }] } } } };</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 overflow-y-auto"><div class="h-16 flex items-center px-6 gap-3"><img alt="Smart Study Planner Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBRLlnMx64DgQdaFI1eybN23Jx-Pnu4xXtHDt2G2_i9ZG1DpvRtxjvtMs-OammVdbyqOSAaHXueJAnDEo6GQFB3As0hBSDgA0c3j5laLwc66ixC_h0WxDMig_d4mW_eU8Lz5gy82YsDiuqTYGVLMsA7kLZSwfllks-EH1yKyUwOKtbHqDDwIaXX6-ddpHSdX9uLCJynATe8iVHTYizS5pCR6pbCC0HKtjF1YKo-3-8"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-primary font-bold">SmartStudy AI</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Autonomous Academic OS</span></div></div><div class="px-4 py-2"><div class="px-3 py-2 rounded-xl bg-surface-container-highest/60 flex items-center justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">school</span><span class="font-label-md text-label-md text-on-surface font-semibold">Academic Space</span></div><span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary text-on-secondary">Active</span></div></div><nav class="flex flex-col gap-1 px-4 py-3" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-sm"><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="dashboard" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-primary">insights</span><span class="font-label-lg text-label-lg">Dashboard</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant group-hover:bg-surface-container-lowest">Live</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="subjects" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-secondary">menu_book</span><span class="font-label-lg text-label-lg">Subjects</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-semibold">6 Active</span></a><a aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded-lg transition-all group bg-primary-container text-on-primary-container font-semibold shadow-sm" data-path="smart-timetable" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-primary">calendar_month</span><span class="font-label-lg text-label-lg">Smart Timetable</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">v3 Algo</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="assignments-and-deadlines" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-tertiary">assignment</span><span class="font-label-lg text-label-lg">Assignments</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-error text-on-error font-semibold">3 Due</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="ai-study-assistant" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-tertiary">neurology</span><span class="font-label-lg text-label-lg">AI Assistant</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-semibold">Online</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="progress-tracker" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-primary">stacked_line_chart</span><span class="font-label-lg text-label-lg">Progress Tracker</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">84%</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="code-and-github-docs" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-on-surface-variant">code</span><span class="font-label-lg text-label-lg">Code &amp; Docs</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">Repo</span></a></nav></div><div class="p-4 flex flex-col gap-2.5 bg-surface-container/70 mx-3 mb-4 rounded-xl shadow-sm"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">Academic Infrastructure</span><span class="material-symbols-outlined text-sm text-secondary">cloud_done</span></div><div class="flex items-center justify-between pt-1"><div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface">Supabase Cloud</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Connected</span></div><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface">AI Model</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Ready (v4.2)</span></div></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 flex items-center justify-between px-8 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-6"><div class="relative w-80"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span><input class="w-full h-10 pl-9 pr-12 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" placeholder="Search syllabus, lectures, code snippets..." type="text"/><span class="absolute right-3 top-1/2 -translate-y-1/2 font-label-sm text-label-sm text-outline px-1.5 py-0.5 rounded bg-surface-container-high">⌘K</span></div><div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-base">event_note</span><span class="font-label-md text-label-md font-semibold text-on-surface">Fall 2025 Semester</span><span class="h-1.5 w-1.5 rounded-full bg-secondary ml-1"></span></div></div><div class="flex items-center gap-4"><button aria-label="Notifications" class="relative h-10 w-10 flex items-center justify-center rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-2 right-2 h-2.5 w-2.5 rounded-full bg-error ring-2 ring-surface"></span></button><div class="h-8 w-[1px] bg-outline-variant/60 hidden sm:block"></div><div class="flex items-center gap-3 pl-1"><div class="flex flex-col text-right hidden sm:flex"><span class="font-label-lg text-label-lg font-semibold text-on-surface leading-tight">Alex Chen</span><span class="font-label-sm text-label-sm text-primary font-medium leading-tight">CS &amp; AI Scholar</span></div><img alt="Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-primary/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCghMk9kQc8m7U1RRBj110xmlWI8RN56QVmR4AZmdvSQsM7Y7kfP9T__5ODdouAsycWzCjGkMmuicIRNUaRQiymSyPXh3bq_y5CFZKDdm6HKj2c6qqZdyChw9_g8iX1wve2f-4Lu72-mtXQveMeRA-yYuUIAFjQV0DNiXuQaYJmzjVNO1OcJsNt9SwRWRcAZAbAN8hC-AXe6YmTl9XeqHXCpppK_mpHUUvnO2WNoY0"/></div></div></header><main class="flex-1 pt-16 bg-surface px-8 py-6 w-full"><div class="flex flex-col w-full gap-6 pb-12">
+<!-- Top Command & Analytics Strip -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+<!-- Header Context Card -->
+<div class="xl:col-span-4 bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-primary/5 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex flex-col gap-2 relative z-10">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+            Optimization Core v3.4
+          </span>
+<span class="font-label-sm text-label-sm text-outline">Leitner-Augmented</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">Adaptive Smart Timetable</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">
+          Autonomous pacing calculated dynamically across 6 active modules, upcoming exams, and cognitive fatigue thresholds.
+        </p>
+</div>
+<div class="pt-4 flex items-center gap-3">
+<button class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-secondary to-tertiary text-on-primary font-label-lg text-label-lg shadow-md hover:shadow-lg transition-all active:scale-[0.99] group" id="btn-generate-main">
+<span class="material-symbols-outlined text-lg group-hover:rotate-12 transition-transform">bolt</span>
+<span>Generate Schedule</span>
+</button>
+<button class="p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" id="btn-recalc" title="Recalculate Constraints">
+<span class="material-symbols-outlined text-xl">sync</span>
+</button>
+<button class="p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" id="btn-export" title="Export iCal / GCal">
+<span class="material-symbols-outlined text-xl">calendar_add_on</span>
+</button>
+</div>
+</div>
+<!-- Analytics Metric 1: Scheduled Hours -->
+<div class="xl:col-span-3 bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Weekly Allocation</span>
+<span class="p-1.5 rounded-lg bg-primary-fixed text-on-primary-fixed material-symbols-outlined text-base">timelapse</span>
+</div>
+<div class="flex items-baseline gap-2 pt-2">
+<span class="font-display-lg text-headline-lg font-bold text-on-surface tracking-tight" id="stat-hours">28.5</span>
+<span class="font-label-md text-label-md text-on-surface-variant">hrs / 35 hr cap</span>
+</div>
+<div class="flex flex-col gap-1.5 pt-3">
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary rounded-full" style="width: 81%;"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-outline">
+<span>81% of sustainable capacity</span>
+<span class="text-primary font-medium">+2.5 hrs vs last wk</span>
+</div>
+</div>
+</div>
+<!-- Analytics Metric 2: Priority Focus -->
+<div class="xl:col-span-3 bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Top Loading Target</span>
+<span class="p-1.5 rounded-lg bg-error-container text-on-error-container material-symbols-outlined text-base">priority_high</span>
+</div>
+<div class="pt-2">
+<div class="flex items-center gap-2">
+<span class="h-2.5 w-2.5 rounded-full bg-primary-container"></span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">CS301 (Data Struct.)</span>
+</div>
+<div class="flex items-center gap-3 pt-1">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-error/10 text-error font-semibold">Midterm in 8 Days</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">8.0 hrs allocated</span>
+</div>
+</div>
+<div class="pt-3 flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm text-secondary">insights</span>
+<span>Algorithm weighted +35% for heavy algorithmic proofs</span>
+</div>
+</div>
+<!-- Analytics Metric 3: Spaced Repetition Cadence -->
+<div class="xl:col-span-2 bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Repetition Cadence</span>
+<span class="p-1.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed material-symbols-outlined text-base">psychology</span>
+</div>
+<div class="pt-2">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg font-bold text-tertiary tracking-tight">3.2x</span>
+<span class="font-label-sm text-label-sm text-outline">/ subj / wk</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant pt-1 leading-snug">
+          96% retention target on SuperMemo-2 curve
+        </p>
+</div>
+<div class="pt-2 flex items-center gap-1 text-emerald-600 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span>Optimal spaced gap</span>
+</div>
+</div>
+</div>
+<!-- Main Work Area: Settings Drawer + Interactive Timetable Canvas -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Algorithm Controls & Constraint Adjusters -->
+<div class="lg:col-span-4 xl:col-span-3 flex flex-col gap-5">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-5 flex flex-col gap-5">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">tune</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Generator Engine</span>
+</div>
+<button class="font-label-sm text-label-sm text-outline hover:text-primary transition-colors" id="reset-params">Reset</button>
+</div>
+<!-- Param 1: Daily Target Hours -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md font-semibold text-on-surface" for="hours-slider">Daily Dedicated Time</label>
+<span class="font-label-md text-label-md px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-bold" id="hours-display">4.5 hrs/day</span>
+</div>
+<input class="w-full accent-primary h-1.5 bg-surface-container rounded-lg cursor-pointer transition-all" id="hours-slider" max="8" min="2" step="0.5" type="range" value="4.5"/>
+<div class="flex justify-between font-label-sm text-label-sm text-outline px-0.5">
+<span>2.0h</span>
+<span>4.5h (Reco)</span>
+<span>8.0h</span>
+</div>
+</div>
+<!-- Param 2: Study Strategy Model -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Cognitive Strategy</label>
+<div class="grid grid-cols-1 gap-2" id="strategy-options">
+<button class="strategy-btn active flex items-start gap-3 p-3 rounded-lg bg-surface-container-high/60 text-left transition-all" data-strategy="spaced" type="button">
+<span class="material-symbols-outlined text-primary text-xl mt-0.5">neurology</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1.5">
+                  Spaced Repetition
+                  <span class="px-1.5 py-0.2 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold">Best</span>
+</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-xs mt-0.5">Distributes reviews based on retention decay curves.</span>
+</div>
+</button>
+<button class="strategy-btn flex items-start gap-3 p-3 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-left transition-all" data-strategy="proximity" type="button">
+<span class="material-symbols-outlined text-on-surface-variant text-xl mt-0.5">hourglass_top</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Exam Proximity Buffer</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-xs mt-0.5">Loads 65% of blocks into nearest 14-day milestones.</span>
+</div>
+</button>
+<button class="strategy-btn flex items-start gap-3 p-3 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-left transition-all" data-strategy="difficulty" type="button">
+<span class="material-symbols-outlined text-on-surface-variant text-xl mt-0.5">weight</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Difficulty-Weighted</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-xs mt-0.5">Calculated by historical quiz accuracy and credit load.</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Param 3: Work-Rest Cadence -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Break Architecture</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="break-btn active p-2.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold flex flex-col items-center gap-1 transition-all" type="button">
+<span class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-base">timer</span>
+                Pomodoro 50/10
+              </span>
+<span class="text-outline font-label-sm text-label-sm">High Intensity</span>
+</button>
+<button class="break-btn p-2.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant font-label-md text-label-md font-semibold flex flex-col items-center gap-1 transition-all" type="button">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base">snooze</span>
+                Standard 90/15
+              </span>
+<span class="text-outline font-label-sm text-label-sm">Deep Work Blocks</span>
+</button>
+</div>
+</div>
+<!-- Param 4: Schedule Boundaries -->
+<div class="flex flex-col gap-3">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Day Distribution Rules</label>
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-medium text-on-surface">Weekday Intensity</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mon – Fri (Full Density)</span>
+</div>
+<input checked="" class="w-4 h-4 rounded text-primary accent-primary cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-medium text-on-surface">Weekend Recovery Mode</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sat – Sun (Max 2h Light Review)</span>
+</div>
+<input checked="" class="w-4 h-4 rounded text-primary accent-primary cursor-pointer" type="checkbox"/>
+</div>
+</div>
+<!-- Mini Subject Weights Legend -->
+<div class="pt-2 flex flex-col gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Subject Balance Index</span>
+<div class="flex flex-col gap-1.5 font-label-sm text-label-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded bg-blue-600"></span>
+<span class="text-on-surface">CS301 Data Structures</span>
+</div>
+<span class="font-medium text-on-surface-variant">32%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded bg-purple-600"></span>
+<span class="text-on-surface">MAT210 Discrete Math</span>
+</div>
+<span class="font-medium text-on-surface-variant">26%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded bg-amber-500"></span>
+<span class="text-on-surface">PHY102 Physics Lab</span>
+</div>
+<span class="font-medium text-on-surface-variant">22%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded bg-emerald-600"></span>
+<span class="text-on-surface">AI401 Machine Learning</span>
+</div>
+<span class="font-medium text-on-surface-variant">20%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick AI Assistant Hint Card -->
+<div class="bg-gradient-to-br from-tertiary-container/20 via-surface-container-lowest to-secondary-container/10 p-4 rounded-xl shadow-sm flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-2xl">auto_awesome</span>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md font-bold text-on-surface">Cognitive Load Warning</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-xs leading-relaxed">
+            Physics Lab coincides with Discrete Math homework on Wednesday afternoons. Shifted CS301 memory drills to morning freshness windows.
+          </p>
+</div>
+</div>
+</div>
+<!-- Right Column: Interactive Schedule Board -->
+<div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-4">
+<!-- Day Switcher & Mode Controls -->
+<div class="bg-surface-container-lowest p-3 rounded-xl shadow-sm flex flex-wrap items-center justify-between gap-3">
+<!-- Day Selector Tabs -->
+<div class="flex items-center gap-1 overflow-x-auto py-1" id="day-tabs">
+<button class="day-tab active px-3.5 py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold transition-all">
+            Mon <span class="opacity-80 text-xs ml-0.5">Oct 20</span>
+</button>
+<button class="day-tab px-3.5 py-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium transition-all">
+            Tue <span class="opacity-80 text-xs ml-0.5">Oct 21</span>
+</button>
+<button class="day-tab px-3.5 py-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium transition-all">
+            Wed <span class="opacity-80 text-xs ml-0.5">Oct 22</span>
+</button>
+<button class="day-tab px-3.5 py-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium transition-all">
+            Thu <span class="opacity-80 text-xs ml-0.5">Oct 23</span>
+</button>
+<button class="day-tab px-3.5 py-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium transition-all">
+            Fri <span class="opacity-80 text-xs ml-0.5">Oct 24</span>
+</button>
+<button class="day-tab px-3.5 py-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium transition-all">
+            Sat <span class="opacity-80 text-xs ml-0.5">Oct 25</span>
+</button>
+<button class="day-tab px-3.5 py-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium transition-all">
+            Sun <span class="opacity-80 text-xs ml-0.5">Oct 26</span>
+</button>
+</div>
+<!-- Filter Pill / Action -->
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>Algorithmic Sync: Optimal</span>
+</div>
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" id="view-toggle" title="Toggle Compact Mode">
+<span class="material-symbols-outlined text-lg">view_stream</span>
+</button>
+</div>
+</div>
+<!-- Schedule Timeline Container (08:00 to 22:00) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 flex flex-col gap-4">
+<!-- Timeline Header Meta -->
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Monday, October 20</span>
+<span class="px-2 py-0.5 rounded-md bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">4.5 hrs planned</span>
+</div>
+<div class="flex items-center gap-4 text-outline font-label-sm text-label-sm">
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> CS301</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-purple-600 inline-block"></span> MAT210</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> PHY102</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> AI401</span>
+</div>
+</div>
+<!-- Timetable Stream -->
+<div class="flex flex-col gap-3.5 relative">
+<!-- Time Block 1: 08:30 - 10:00 (CS301) -->
+<div class="flex items-start gap-4 group">
+<div class="w-16 pt-3 flex flex-col text-right">
+<span class="font-label-md text-label-md font-bold text-on-surface">08:30</span>
+<span class="font-label-sm text-label-sm text-outline">10:00</span>
+</div>
+<div class="flex-1 bg-surface-container-low hover:bg-surface-container p-4 rounded-xl shadow-sm transition-all relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-blue-600"></div>
+<div class="flex items-start gap-3.5 pl-2">
+<div class="w-10 h-10 rounded-lg bg-blue-600/10 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-2xl">account_tree</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">CS301: Data Structures</span>
+<span class="px-2 py-0.5 rounded-full bg-blue-600/10 text-blue-700 font-label-sm text-label-sm font-bold">90 Min Block</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-primary">inventory_2</span>
+                      Leitner Box 2
+                    </span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant font-medium mt-0.5">
+                    Topic: Red-Black Trees, AVL Self-Balancing Invariants &amp; Deletion Proofs
+                  </span>
+<div class="flex items-center gap-3 mt-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-secondary">assignment</span>
+                      Pre-quiz recall: 78%
+                    </span>
+<span>•</span>
+<span class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                      Exam Weight: Heavy
+                    </span>
+</div>
+</div>
+</div>
+<!-- Action & Status -->
+<div class="flex items-center gap-3 pl-2 md:pl-0 shrink-0">
+<label class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-sm text-label-sm cursor-pointer shadow-sm transition-all select-none">
+<input class="session-check w-4 h-4 rounded text-blue-600 accent-blue-600 cursor-pointer" type="checkbox"/>
+<span class="status-label">Mark Complete</span>
+</label>
+<button class="p-2 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" title="AI Summary &amp; Flashcards">
+<span class="material-symbols-outlined text-xl">arrow_back_ios_new</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Time Block 2: 10:00 - 10:15 (Break & Recovery) -->
+<div class="flex items-start gap-4">
+<div class="w-16 pt-2 flex flex-col text-right">
+<span class="font-label-sm text-label-sm font-semibold text-outline">10:00</span>
+<span class="font-label-sm text-label-sm text-outline">10:15</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest/80 p-3 rounded-xl flex items-center justify-between gap-3 text-on-surface-variant">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-500 text-lg">local_cafe</span>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Cognitive Decompression Window</span>
+<span class="font-label-sm text-label-sm text-outline">15 Min Recovery</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">
+                    💡 Tip: 20-20-20 eye rest &amp; hydration reset
+                  </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-lg hidden sm:block">self_improvement</span>
+</div>
+</div>
+<!-- Time Block 3: 10:15 - 11:45 (MAT210) -->
+<div class="flex items-start gap-4 group">
+<div class="w-16 pt-3 flex flex-col text-right">
+<span class="font-label-md text-label-md font-bold text-on-surface">10:15</span>
+<span class="font-label-sm text-label-sm text-outline">11:45</span>
+</div>
+<div class="flex-1 bg-surface-container-low hover:bg-surface-container p-4 rounded-xl shadow-sm transition-all relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-purple-600"></div>
+<div class="flex items-start gap-3.5 pl-2">
+<div class="w-10 h-10 rounded-lg bg-purple-600/10 text-purple-600 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-2xl">functions</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">MAT210: Discrete Mathematics</span>
+<span class="px-2 py-0.5 rounded-full bg-purple-600/10 text-purple-700 font-label-sm text-label-sm font-bold">90 Min Block</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-secondary">inventory_2</span>
+                      Leitner Box 3
+                    </span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant font-medium mt-0.5">
+                    Topic: Graph Theory, Eulerian Paths &amp; Hamiltonian Cycles Induction
+                  </span>
+<div class="flex items-center gap-3 mt-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-emerald-600">check_circle</span>
+                      Confidence: 91% (High Stability)
+                    </span>
+<span>•</span>
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">history</span>
+                      Interval: +7 Days
+                    </span>
+</div>
+</div>
+</div>
+<!-- Action & Status -->
+<div class="flex items-center gap-3 pl-2 md:pl-0 shrink-0">
+<label class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-sm text-label-sm cursor-pointer shadow-sm transition-all select-none">
+<input class="session-check w-4 h-4 rounded text-purple-600 accent-purple-600 cursor-pointer" type="checkbox"/>
+<span class="status-label">Mark Complete</span>
+</label>
+<button class="p-2 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" title="AI Summary &amp; Flashcards">
+<span class="material-symbols-outlined text-xl">arrow_back_ios_new</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Time Block 4: 14:00 - 15:30 (PHY102) -->
+<div class="flex items-start gap-4 group">
+<div class="w-16 pt-3 flex flex-col text-right">
+<span class="font-label-md text-label-md font-bold text-on-surface">14:00</span>
+<span class="font-label-sm text-label-sm text-outline">15:30</span>
+</div>
+<div class="flex-1 bg-surface-container-low hover:bg-surface-container p-4 rounded-xl shadow-sm transition-all relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-500"></div>
+<div class="flex items-start gap-3.5 pl-2">
+<div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-2xl">science</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">PHY102: Physics Lab</span>
+<span class="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 font-label-sm text-label-sm font-bold">90 Min Block</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-amber-600">inventory_2</span>
+                      Leitner Box 1
+                    </span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant font-medium mt-0.5">
+                    Topic: Oscillatory Motion &amp; Damped Pendulums Simulation Writeup
+                  </span>
+<div class="flex items-center gap-3 mt-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1 text-amber-700 font-medium">
+<span class="material-symbols-outlined text-sm">warning</span>
+                      Due in 48h (Report Draft)
+                    </span>
+<span>•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">description</span>
+                      3 Data Sheets attached
+                    </span>
+</div>
+</div>
+</div>
+<!-- Action & Status -->
+<div class="flex items-center gap-3 pl-2 md:pl-0 shrink-0">
+<label class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-sm text-label-sm cursor-pointer shadow-sm transition-all select-none">
+<input class="session-check w-4 h-4 rounded text-amber-500 accent-amber-500 cursor-pointer" type="checkbox"/>
+<span class="status-label">Mark Complete</span>
+</label>
+<button class="p-2 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" title="AI Summary &amp; Flashcards">
+<span class="material-symbols-outlined text-xl">arrow_back_ios_new</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Time Block 5: 16:30 - 17:30 (AI401) -->
+<div class="flex items-start gap-4 group">
+<div class="w-16 pt-3 flex flex-col text-right">
+<span class="font-label-md text-label-md font-bold text-on-surface">16:30</span>
+<span class="font-label-sm text-label-sm text-outline">17:30</span>
+</div>
+<div class="flex-1 bg-surface-container-low hover:bg-surface-container p-4 rounded-xl shadow-sm transition-all relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-emerald-600"></div>
+<div class="flex items-start gap-3.5 pl-2">
+<div class="w-10 h-10 rounded-lg bg-emerald-600/10 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-2xl">memory</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">AI401: Machine Learning</span>
+<span class="px-2 py-0.5 rounded-full bg-emerald-600/10 text-emerald-700 font-label-sm text-label-sm font-bold">60 Min Synthesis</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-emerald-600">inventory_2</span>
+                      Leitner Box 2
+                    </span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant font-medium mt-0.5">
+                    Topic: Gradient Descent Optimizers: Adam vs RMSProp Mathematics
+                  </span>
+<div class="flex items-center gap-3 mt-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">code</span>
+                      PyTorch Notebook Sync
+                    </span>
+<span>•</span>
+<span class="flex items-center gap-1 text-emerald-700">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                      Quiz accuracy: 89%
+                    </span>
+</div>
+</div>
+</div>
+<!-- Action & Status -->
+<div class="flex items-center gap-3 pl-2 md:pl-0 shrink-0">
+<label class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-sm text-label-sm cursor-pointer shadow-sm transition-all select-none">
+<input class="session-check w-4 h-4 rounded text-emerald-600 accent-emerald-600 cursor-pointer" type="checkbox"/>
+<span class="status-label">Mark Complete</span>
+</label>
+<button class="p-2 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" title="AI Summary &amp; Flashcards">
+<span class="material-symbols-outlined text-xl">arrow_back_ios_new</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Time Block 6: 20:00 - 20:30 (Daily Sync & Wind Down) -->
+<div class="flex items-start gap-4">
+<div class="w-16 pt-2 flex flex-col text-right">
+<span class="font-label-sm text-label-sm font-semibold text-outline">20:00</span>
+<span class="font-label-sm text-label-sm text-outline">20:30</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest/80 p-3.5 rounded-xl flex items-center justify-between gap-3 text-on-surface-variant">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-lg">insights</span>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Evening Review &amp; Algorithm Feedback</span>
+<span class="font-label-sm text-label-sm text-outline">30 Min</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">
+                    Auto-evaluates difficulty ratings to recalculate Tuesday's slots
+                  </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-lg hidden sm:block">bedtime</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal / Floating Notification for Generation Notification (Triggered by JS) -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-inverse-surface text-inverse-on-surface px-5 py-3 rounded-xl shadow-xl flex items-center gap-3" id="toast">
+<span class="material-symbols-outlined text-emerald-400">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold" id="toast-title">Schedule Generated</span>
+<span class="font-body-sm text-body-sm text-surface-container-highest text-xs" id="toast-body">Timetable re-balanced across 4 subjects based on Spaced Repetition.</span>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    // 1. Slider interaction
+    const slider = document.getElementById('hours-slider');
+    const hoursDisplay = document.getElementById('hours-display');
+    const statHours = document.getElementById('stat-hours');
+
+    if (slider && hoursDisplay) {
+      slider.addEventListener('input', function (e) {
+        const val = parseFloat(e.target.value).toFixed(1);
+        hoursDisplay.textContent = val + ' hrs/day';
+        if (statHours) {
+          const totalWk = (val * 6.2).toFixed(1);
+          statHours.textContent = totalWk;
+        }
+      });
+    }
+
+    // 2. Strategy Selector Toggle
+    const strategyBtns = document.querySelectorAll('.strategy-btn');
+    strategyBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        strategyBtns.forEach(b => {
+          b.classList.remove('bg-surface-container-high/60');
+          b.classList.add('bg-surface-container-lowest');
+        });
+        btn.classList.remove('bg-surface-container-lowest');
+        btn.classList.add('bg-surface-container-high/60');
+      });
+    });
+
+    // 3. Break Interval Selector
+    const breakBtns = document.querySelectorAll('.break-btn');
+    breakBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        breakBtns.forEach(b => {
+          b.classList.remove('bg-surface-container-high');
+          b.classList.add('bg-surface-container-lowest');
+        });
+        btn.classList.remove('bg-surface-container-lowest');
+        btn.classList.add('bg-surface-container-high');
+      });
+    });
+
+    // 4. Day Tabs Toggle
+    const dayTabs = document.querySelectorAll('.day-tab');
+    dayTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        dayTabs.forEach(t => {
+          t.classList.remove('bg-primary', 'text-on-primary', 'font-semibold');
+          t.classList.add('text-on-surface-variant', 'font-medium');
+        });
+        tab.classList.remove('text-on-surface-variant', 'font-medium');
+        tab.classList.add('bg-primary', 'text-on-primary', 'font-semibold');
+        showToast('Viewing Updated', 'Rendered day-specific block constraints.');
+      });
+    });
+
+    // 5. Checkbox Session Strikethrough Interaction
+    const checkboxes = document.querySelectorAll('.session-check');
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', function () {
+        const parentCard = this.closest('.group');
+        const statusLabel = this.nextElementSibling;
+        if (this.checked) {
+          if (parentCard) parentCard.classList.add('opacity-60');
+          if (statusLabel) {
+            statusLabel.textContent = 'Completed';
+            statusLabel.classList.add('text-emerald-600', 'font-semibold');
+          }
+          showToast('Session Logged', 'Repetition interval updated. Memory strength increased.');
+        } else {
+          if (parentCard) parentCard.classList.remove('opacity-60');
+          if (statusLabel) {
+            statusLabel.textContent = 'Mark Complete';
+            statusLabel.classList.remove('text-emerald-600', 'font-semibold');
+          }
+        }
+      });
+    });
+
+    // 6. Action Toasts
+    const toast = document.getElementById('toast');
+    const toastTitle = document.getElementById('toast-title');
+    const toastBody = document.getElementById('toast-body');
+
+    function showToast(title, msg) {
+      if (!toast) return;
+      toastTitle.textContent = title;
+      toastBody.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3200);
+    }
+
+    const genBtn = document.getElementById('btn-generate-main');
+    if (genBtn) {
+      genBtn.addEventListener('click', () => {
+        showToast('Algorithm Executed', 'Optimization pass completed: 6 study blocks slotted with zero clashes.');
+      });
+    }
+
+    const recalcBtn = document.getElementById('btn-recalc');
+    if (recalcBtn) {
+      recalcBtn.addEventListener('click', () => {
+        showToast('Parameters Recalculated', 'Adjusted for recent quiz scores and difficulty metrics.');
+      });
+    }
+
+    const exportBtn = document.getElementById('btn-export');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', () => {
+        showToast('Export Ready', 'Generated .ics calendar subscription payload.');
+      });
+    }
+
+    const resetBtn = document.getElementById('reset-params');
+    if (resetBtn && slider) {
+      resetBtn.addEventListener('click', () => {
+        slider.value = 4.5;
+        slider.dispatchEvent(new Event('input'));
+        showToast('Default Settings', 'Reverted engine settings to high-yield defaults.');
+      });
+    }
+  })();
+</script></main></div></body></html>

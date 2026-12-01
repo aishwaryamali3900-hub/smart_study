@@ -1,0 +1,6 @@
+{
+  "name": "SmartStudy AI",
+  "description": "Autonomous Academic OS for smart timetable generation, coursework management, deadline tracking, and AI-assisted active recall.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
